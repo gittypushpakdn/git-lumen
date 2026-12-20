@@ -1,0 +1,574 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LumenSafe — Mobile Live Map &amp; Fault Reporting</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'lamp-bright': '#FACC15',
+        'lamp-soft': '#FEF9C3',
+        'brand-blue': '#1D4ED8',
+        'brand-blue-light': '#DBEAFE',
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#785A00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FDC425',
+        'light-on-secondary-container': '#251A00',
+        'light-tertiary': '#004870',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#006194',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BF0715',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000B',
+        'light-background': '#F8F9FF',
+        'light-on-background': '#0B1C30',
+        'light-surface': '#F8F9FF',
+        'light-surface-dim': '#CBDBF5',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FF',
+        'light-surface-container': '#E5EEFF',
+        'light-surface-container-high': '#DCE9FF',
+        'light-surface-container-highest': '#D3E4FE',
+        'light-on-surface': '#0B1C30',
+        'light-surface-variant': '#E0E1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#747686',
+        'light-outline-variant': '#C4C5D7',
+        'light-inverse-surface': '#213145',
+        'light-inverse-on-surface': '#EAF1FF',
+        'light-inverse-primary': '#B7C4FF',
+        'light-lamp-glow': '#735C00',
+        'light-on-lamp-glow': '#FFFFFF',
+        'light-lamp-glow-container': '#FFE083',
+        'light-on-lamp-glow-container': '#231B00',
+        'light-success': '#006E2D',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#C5FFC8',
+        'light-on-success-container': '#002109',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002682',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#FFCA45',
+        'dark-on-secondary': '#3F2E00',
+        'dark-secondary-container': '#E4AE00',
+        'dark-on-secondary-container': '#251A00',
+        'dark-tertiary': '#93CCFF',
+        'dark-on-tertiary': '#003351',
+        'dark-tertiary-container': '#006194',
+        'dark-on-tertiary-container': '#FFFFFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000B',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#031427',
+        'dark-on-background': '#D3E4FE',
+        'dark-surface': '#031427',
+        'dark-surface-dim': '#031427',
+        'dark-surface-bright': '#2A3A4F',
+        'dark-surface-container-lowest': '#000F21',
+        'dark-surface-container-low': '#0B1C30',
+        'dark-surface-container': '#102034',
+        'dark-surface-container-high': '#1B2B3F',
+        'dark-surface-container-highest': '#26364A',
+        'dark-on-surface': '#D3E4FE',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C4C5D7',
+        'dark-outline': '#8E90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#D3E4FE',
+        'dark-inverse-on-surface': '#213145',
+        'dark-inverse-primary': '#2151DA',
+        'dark-lamp-glow': '#EEC200',
+        'dark-on-lamp-glow': '#3C2F00',
+        'dark-lamp-glow-container': '#574500',
+        'dark-on-lamp-glow-container': '#FFE083',
+        'dark-success': '#62DF7D',
+        'dark-on-success': '#003914',
+        'dark-success-container': '#005320',
+        'dark-on-success-container': '#7FFC97',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alatsi"', 'sans-serif'],
+        'headline': ['"Alatsi"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'switch-toggle': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'switch-toggle': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'switch-toggle': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alatsi&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin></script>
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .leaflet-container { font-family: 'Instrument Sans', sans-serif; z-index: 10; }
+    .lumensafe-div-icon { background: transparent; border: none; }
+    .leaflet-control-attribution {
+      background: rgba(255, 255, 255, 0.94) !important;
+      color: #0B1C30 !important;
+    }
+    .leaflet-control-attribution a {
+      color: #0037B0 !important;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Mobile App Header -->
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-4 py-3 flex items-center justify-between gap-2 sticky top-0 z-30">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-md bg-light-primary flex items-center justify-center shadow-sm">
+          <svg width="20" height="20" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <path d="M14 25V9M14 9C14 6.5 16 5 18.5 5H21" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"></path>
+            <rect x="18" y="6.5" width="6" height="3" rx="1.5" fill="#FACC15"></rect>
+            <path d="M18 11L15.5 17H26.5L24 11H18Z" fill="#FACC15" fill-opacity="0.45"></path>
+            <rect x="11" y="24" width="6" height="2.5" rx="1" fill="#FFFFFF"></rect>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-headline-sm text-light-primary" data-design-text-token="headline-sm">LumenSafe</span>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Report. Track. Illuminate.</span>
+        </div>
+      </div>
+
+      <nav aria-label="Mobile navigation" class="flex items-center gap-1.5">
+        <a href="../admin-dashboard/AdminMonitoringConsole.html" aria-label="Admin Console" class="w-9 h-9 rounded bg-light-surface-container-low text-light-on-surface flex items-center justify-center border border-light-outline-variant">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">monitoring</span>
+        </a>
+        <a href="../login/LumenSafeLogin.html" aria-label="Switch Role" class="w-9 h-9 rounded bg-light-surface-container-low text-light-on-surface flex items-center justify-center border border-light-outline-variant">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+        </a>
+      </nav>
+    </header>
+
+    <!-- Mobile Content Stack -->
+    <main class="flex-1 flex flex-col gap-4 p-4">
+
+      <!-- Search & Quick Action Row -->
+      <form onsubmit="searchMapLocation(event)" class="flex items-center gap-2">
+        <div class="relative flex-1 flex items-center">
+          <span class="material-symbols-outlined absolute left-3 text-light-on-surface-variant text-title-md pointer-events-none" aria-hidden="true">search</span>
+          <input id="map-search-input" type="search" oninput="filterMapMarkers()" placeholder="Search Pole ID or street..." class="w-full pl-9 pr-3 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary outline-none font-body text-body-md">
+        </div>
+        <button type="submit" class="px-4 py-2.5 rounded bg-light-primary text-light-on-primary font-body text-label-md shrink-0">
+          <span data-design-text-token="label-md">Go</span>
+        </button>
+      </form>
+
+      <!-- Quick Controls Strip -->
+      <div class="grid grid-cols-3 gap-2">
+        <button type="button" onclick="locateUserGPS()" class="inline-flex items-center justify-center gap-1 py-2 px-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-primary shadow-sm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">my_location</span>
+          <span class="font-body text-label-sm" data-design-text-token="label-sm">My GPS</span>
+        </button>
+
+        <button id="drop-pin-btn" type="button" onclick="toggleDropPinMode()" class="inline-flex items-center justify-center gap-1 py-2 px-2 rounded bg-light-secondary-container text-light-on-secondary-container shadow-sm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_location_alt</span>
+          <span id="drop-pin-label" class="font-body text-label-sm" data-design-text-token="label-sm">Tap Map</span>
+        </button>
+
+        <button type="button" onclick="toggleGoogleLayer()" class="inline-flex items-center justify-center gap-1 py-2 px-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface shadow-sm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">layers</span>
+          <span id="map-theme-label" class="font-body text-label-sm" data-design-text-token="label-sm">Streets</span>
+        </button>
+      </div>
+
+      <!-- Live Google Maps Viewport (Phone-Sized) -->
+      <div id="live-map-viewport" class="relative w-full min-h-[340px] rounded-lg border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden shadow-sm">
+        <div id="google-live-map" class="w-full h-[340px]"></div>
+
+        <div class="absolute top-3 right-3 z-[400] bg-light-surface-container-lowest border border-light-outline-variant rounded-full px-3 py-1 shadow-sm flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-light-success" aria-hidden="true"></span>
+          <span id="live-gps-badge" class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">37.7749, -122.4194</span>
+        </div>
+      </div>
+
+      <!-- Toast Confirmation -->
+      <div id="report-toast" hidden class="bg-light-success-container text-light-on-success-container rounded-md p-3 flex items-center gap-2 border border-light-success">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+        <span id="report-toast-text" class="font-body text-label-md" data-design-text-token="label-md">Fault report saved!</span>
+      </div>
+
+      <!-- Mobile Fault Report Form -->
+      <form id="fault-report-form" onsubmit="submitFaultReport(event)" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-4 shadow-sm flex flex-col gap-3.5">
+        <div class="flex items-center justify-between">
+          <h1 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Report Streetlight Fault</h1>
+          <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container font-mono text-mono-sm text-light-primary tabular-nums" data-design-text-token="mono-sm" id="saved-count-badge">8</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <label class="flex flex-col gap-1">
+            <span class="font-body text-label-md text-light-on-surface" data-design-text-token="label-md">Pole ID</span>
+            <input id="form-pole-id" type="text" required value="LP-402" class="w-full px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md text-light-primary focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary outline-none">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-body text-label-md text-light-on-surface" data-design-text-token="label-md">Fault Type</span>
+            <select id="form-fault-type" class="w-full px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary outline-none">
+              <option value="Outage">Outage</option>
+              <option value="Flickering">Flickering</option>
+              <option value="Damaged Pole">Damaged Pole</option>
+              <option value="Daytime Burn">Daytime Burn</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="flex flex-col gap-1">
+          <span class="font-body text-label-md text-light-on-surface" data-design-text-token="label-md">Location / Address</span>
+          <input id="form-location" type="text" required value="Elm Ave &amp; 12th St" class="w-full px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary outline-none">
+        </label>
+
+        <input id="form-gps" type="hidden" value="37.7752, -122.4189">
+
+        <label class="flex flex-col gap-1">
+          <span class="font-body text-label-md text-light-on-surface" data-design-text-token="label-md">Quick Notes</span>
+          <input id="form-notes" type="text" value="Crosswalk lamp completely out after dusk." class="w-full px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary outline-none">
+        </label>
+
+        <div class="flex flex-col gap-2">
+          <label for="fault-photo" class="font-body text-label-md text-light-on-surface">Attach fault photograph (optional)</label>
+          <input id="fault-photo" type="file" accept="image/*" capture="environment" class="w-full text-sm">
+          <p class="text-xs text-light-on-surface-variant">Choose or take a photo. Image is resized before saving.</p>
+          <img id="fault-photo-preview" alt="Selected fault photo preview" hidden class="max-h-48 max-w-full rounded-md object-contain border border-light-outline-variant">
+        </div>
+        <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors shadow-sm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+          <span class="font-body text-label-lg" data-design-text-token="label-lg">Submit Fault Report</span>
+        </button>
+      </form>
+
+      <!-- Saved Reports Feed -->
+      <section class="flex flex-col gap-2 pb-4">
+        <h2 class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Recent Saved Reports</h2>
+        <div id="recent-reports-list" class="flex flex-col gap-2"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    var STORAGE_KEY = 'lumensafe_reports_v1';
+    var DEFAULT_POLES = [
+      { id: 'LP-402', location: 'Elm Ave & 12th St', gps: '37.7752, -122.4189', lat: 37.7752, lng: -122.4189, fault: 'Outage', severity: 'High', status: 'Faulty', notes: 'Crosswalk lamp completely out after dusk.', crew: 'Unassigned', updated: '18m ago' },
+      { id: 'LP-109', location: 'Oak Blvd & 4th Ave', gps: '37.7768, -122.4152', lat: 37.7768, lng: -122.4152, fault: 'Flickering', severity: 'Medium', status: 'In Progress', notes: 'Ballast flickering every 10 seconds.', crew: 'Crew Alpha', updated: '42m ago' },
+      { id: 'LP-218', location: 'Civic Plaza Dr & 12th St', gps: '37.7731, -122.4185', lat: 37.7731, lng: -122.4185, fault: 'None', severity: 'Low', status: 'Operational', notes: 'Nominal LED output 140W.', crew: 'Verified', updated: '2h ago' },
+      { id: 'LP-305', location: 'Civic Central Park North', gps: '37.7784, -122.4121', lat: 37.7784, lng: -122.4121, fault: 'None', severity: 'Low', status: 'Operational', notes: 'Solar backup charged 96%.', crew: 'Verified', updated: '3h ago' }
+    ];
+
+    var poles = [];
+    var dropPinMode = false;
+    var map = null;
+    var googleStreetsLayer = null;
+    var googleSatLayer = null;
+    var isSatellite = false;
+    var markersGroup = null;
+    var tempPinMarker = null;
+
+    function loadPoles() {
+      try {
+        var raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          poles = JSON.parse(raw);
+          if (Array.isArray(poles) && poles.length > 0) return;
+        }
+      } catch (e) {}
+      poles = JSON.parse(JSON.stringify(DEFAULT_POLES));
+      savePoles();
+    }
+
+    function savePoles() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(poles));
+      } catch (e) {}
+    }
+
+    function initGoogleLiveMap() {
+      if (typeof L === 'undefined') return;
+      map = L.map('google-live-map', { center: [37.7749, -122.4165], zoom: 15, zoomControl: true });
+      googleStreetsLayer = L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', { maxZoom: 20 }).addTo(map);
+      googleSatLayer = L.tileLayer('https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}', { maxZoom: 20 });
+      markersGroup = L.layerGroup().addTo(map);
+      map.on('click', function(e) {
+        placeTempReportPin(e.latlng.lat, e.latlng.lng);
+        if (dropPinMode) toggleDropPinMode();
+      });
+      renderMarkers();
+    }
+
+    function placeTempReportPin(lat, lng) {
+      var latStr = lat.toFixed(5);
+      var lngStr = lng.toFixed(5);
+      document.getElementById('form-pole-id').value = 'LP-' + (900 + poles.length);
+      document.getElementById('form-gps').value = latStr + ', ' + lngStr;
+      document.getElementById('live-gps-badge').textContent = latStr + ', ' + lngStr;
+      document.getElementById('form-location').value = 'Pinned at ' + latStr + ', ' + lngStr;
+
+      if (map && typeof L !== 'undefined') {
+        if (tempPinMarker) map.removeLayer(tempPinMarker);
+        var pinIcon = L.divIcon({
+          className: 'lumensafe-div-icon',
+          html: '<div class="flex flex-col items-center -translate-x-1/2 -translate-y-full">' +
+                  '<span class="w-9 h-9 rounded-full bg-light-secondary-container border-2 border-light-primary text-light-on-secondary-container shadow-md flex items-center justify-center">' +
+                    '<span class="material-symbols-outlined text-title-md" style="font-variation-settings:\'FILL\' 1;">add_location_alt</span>' +
+                  '</span>' +
+                '</div>',
+          iconSize: [0, 0]
+        });
+        tempPinMarker = L.marker([lat, lng], { icon: pinIcon }).addTo(map);
+      }
+
+      try {
+        fetch('https://nominatim.openstreetmap.org/reverse?format=json&lat=' + encodeURIComponent(lat) + '&lon=' + encodeURIComponent(lng))
+          .then(function(r) { return r.json(); })
+          .then(function(data) {
+            if (data && data.display_name) {
+              document.getElementById('form-location').value = data.display_name.split(',').slice(0, 2).join(', ');
+            }
+          }).catch(function() {});
+      } catch (err) {}
+    }
+
+    function renderMarkers() {
+      if (markersGroup) markersGroup.clearLayers();
+      var query = (document.getElementById('map-search-input').value || '').toLowerCase();
+      poles.forEach(function(pole) {
+        if (query && pole.id.toLowerCase().indexOf(query) === -1 && pole.location.toLowerCase().indexOf(query) === -1) return;
+        if (!map || typeof L === 'undefined') return;
+        var pinBg = pole.status === 'Operational'
+          ? 'bg-lamp-bright text-light-on-secondary-container border-light-lamp-glow'
+          : (pole.status === 'Faulty' ? 'bg-light-error text-light-on-error border-light-surface-container-lowest' : 'bg-light-primary text-light-on-primary border-light-surface-container-lowest');
+        var iconName = pole.status === 'Operational' ? 'lightbulb' : (pole.status === 'Faulty' ? 'warning' : 'engineering');
+        var divIcon = L.divIcon({
+          className: 'lumensafe-div-icon',
+          html: '<div class="flex flex-col items-center -translate-x-1/2 -translate-y-1/2">' +
+                  '<span class="w-8 h-8 rounded-full border-2 shadow-md flex items-center justify-center ' + pinBg + '">' +
+                    '<span class="material-symbols-outlined text-title-md" style="font-variation-settings:\'FILL\' 1;">' + iconName + '</span>' +
+                  '</span>' +
+                '</div>',
+          iconSize: [0, 0]
+        });
+        var marker = L.marker([pole.lat, pole.lng], { icon: divIcon }).addTo(markersGroup);
+        marker.on('click', function() { selectPole(pole); });
+      });
+      document.getElementById('saved-count-badge').textContent = String(poles.length);
+    }
+
+    function renderRecentList() {
+      var list = document.getElementById('recent-reports-list');
+      list.innerHTML = '';
+      poles.slice(0, 4).forEach(function(pole) {
+        var badgeClass = pole.status === 'Operational'
+          ? 'bg-light-success-container text-light-on-success-container'
+          : (pole.status === 'Faulty' ? 'bg-light-error-container text-light-on-error-container' : 'bg-light-lamp-glow-container text-light-on-lamp-glow-container');
+        var item = document.createElement('button');
+        item.type = 'button';
+        item.onclick = function() {
+          selectPole(pole);
+          if (map) map.setView([pole.lat, pole.lng], 17, { animate: true });
+        };
+        item.className = 'w-full text-left bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3 flex items-center justify-between gap-2';
+        item.innerHTML =
+          '<div class="flex flex-col min-w-0">' +
+            '<span class="font-mono text-mono-md text-light-primary tabular-nums">' + pole.id + '</span>' +
+            '<span class="font-body text-body-md text-light-on-surface truncate">' + pole.location + '</span>' +
+          '</div>' +
+          '<span class="px-2.5 py-1 rounded-full font-body text-label-sm shrink-0 ' + badgeClass + '">' + pole.status + '</span>';
+        list.appendChild(item);
+      });
+    }
+
+    function selectPole(pole) {
+      document.getElementById('form-pole-id').value = pole.id;
+      document.getElementById('form-location').value = pole.location;
+      document.getElementById('form-gps').value = pole.gps;
+      document.getElementById('live-gps-badge').textContent = pole.gps;
+      if (pole.fault && pole.fault !== 'None') document.getElementById('form-fault-type').value = pole.fault;
+      document.getElementById('form-notes').value = pole.notes || '';
+    }
+
+    function toggleDropPinMode() {
+      dropPinMode = !dropPinMode;
+      document.getElementById('drop-pin-label').textContent = dropPinMode ? 'Tap Map...' : 'Tap Map';
+    }
+
+    function locateUserGPS() {
+      if (!navigator.geolocation) return;
+      navigator.geolocation.getCurrentPosition(function(pos) {
+        if (map) map.setView([pos.coords.latitude, pos.coords.longitude], 17, { animate: true });
+        placeTempReportPin(pos.coords.latitude, pos.coords.longitude);
+      });
+    }
+
+    function searchMapLocation(ev) {
+      ev.preventDefault();
+      var q = (document.getElementById('map-search-input').value || '').trim();
+      if (!q) return;
+      fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q=' + encodeURIComponent(q))
+        .then(function(r) { return r.json(); })
+        .then(function(results) {
+          if (results && results.length > 0 && map) {
+            var lat = parseFloat(results[0].lat);
+            var lng = parseFloat(results[0].lon);
+            map.setView([lat, lng], 16, { animate: true });
+            placeTempReportPin(lat, lng);
+          }
+        }).catch(function() {});
+    }
+
+    function toggleGoogleLayer() {
+      if (!map || !googleStreetsLayer || !googleSatLayer) return;
+      isSatellite = !isSatellite;
+      if (isSatellite) {
+        map.removeLayer(googleStreetsLayer);
+        googleSatLayer.addTo(map);
+        document.getElementById('map-theme-label').textContent = 'Satellite';
+      } else {
+        map.removeLayer(googleSatLayer);
+        googleStreetsLayer.addTo(map);
+        document.getElementById('map-theme-label').textContent = 'Streets';
+      }
+    }
+
+    function previewFaultPhoto() {
+      var input = document.getElementById('fault-photo');
+      var preview = document.getElementById('fault-photo-preview');
+      if (!input || !preview) return;
+      var file = input.files && input.files[0];
+      if (!file) { preview.hidden = true; preview.removeAttribute('src'); return; }
+      if (!file.type || !file.type.startsWith('image/')) { alert('Please select an image file.'); input.value = ''; return; }
+      var reader = new FileReader();
+      reader.onload = function() { preview.src = reader.result; preview.hidden = false; };
+      reader.readAsDataURL(file);
+    }
+    function compressFaultPhoto(file) {
+      return new Promise(function(resolve, reject) {
+        if (!file) return resolve('');
+        if (!file.type || !file.type.startsWith('image/')) return reject(new Error('Please select an image file.'));
+        var reader = new FileReader();
+        reader.onerror = function() { reject(new Error('Could not read the photo.')); };
+        reader.onload = function() {
+          var img = new Image();
+          img.onerror = function() { reject(new Error('Could not process the photo.')); };
+          img.onload = function() {
+            var scale = Math.min(1, 1200 / Math.max(img.width, img.height));
+            var canvas = document.createElement('canvas');
+            canvas.width = Math.max(1, Math.round(img.width * scale));
+            canvas.height = Math.max(1, Math.round(img.height * scale));
+            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', 0.72));
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+    var photoInput = document.getElementById('fault-photo');
+    if (photoInput) photoInput.addEventListener('change', previewFaultPhoto);
+
+    async function submitFaultReport(ev) {
+      ev.preventDefault();
+      var photoFile = document.getElementById("fault-photo").files[0];
+      var photoData = "";
+      try { photoData = await compressFaultPhoto(photoFile); } catch (err) { alert(err.message); return; }
+      var id = document.getElementById('form-pole-id').value.trim();
+      var location = document.getElementById('form-location').value.trim();
+      var gps = document.getElementById('form-gps').value.trim();
+      var parts = gps.split(',');
+      var lat = parseFloat(parts[0]) || 37.7749;
+      var lng = parseFloat(parts[1]) || -122.4165;
+      var fault = document.getElementById('form-fault-type').value;
+      var notes = document.getElementById('form-notes').value.trim();
+      var oldPole = poles.find(function(p) { return p.id === id; });
+      var savedPhoto = photoData || (oldPole && oldPole.photo) || '';
+
+      poles.unshift({ id: id, location: location, gps: gps, lat: lat, lng: lng, fault: fault, severity: 'High', status: 'Faulty', notes: notes, crew: 'Unassigned', updated: 'Just now' });
+      if (tempPinMarker && map) { map.removeLayer(tempPinMarker); tempPinMarker = null; }
+      savePoles();
+      renderMarkers();
+      renderRecentList();
+
+      var toast = document.getElementById('report-toast');
+      document.getElementById('report-toast-text').textContent = 'Saved ' + id + ' to LumenSafe!';
+      toast.hidden = false;
+      setTimeout(function() { toast.hidden = true; }, 4000);
+    }
+
+    function filterMapMarkers() { renderMarkers(); }
+
+    loadPoles();
+    initGoogleLiveMap();
+    renderRecentList();
+  </script>
+
+
+</body></html>

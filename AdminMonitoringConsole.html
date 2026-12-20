@@ -1,0 +1,471 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LumenSafe — Admin Monitoring Console</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'lamp-bright': '#FACC15',
+        'lamp-soft': '#FEF9C3',
+        'brand-blue': '#1D4ED8',
+        'brand-blue-light': '#DBEAFE',
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#785A00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FDC425',
+        'light-on-secondary-container': '#251A00',
+        'light-tertiary': '#004870',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#006194',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BF0715',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000B',
+        'light-background': '#F8F9FF',
+        'light-on-background': '#0B1C30',
+        'light-surface': '#F8F9FF',
+        'light-surface-dim': '#CBDBF5',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FF',
+        'light-surface-container': '#E5EEFF',
+        'light-surface-container-high': '#DCE9FF',
+        'light-surface-container-highest': '#D3E4FE',
+        'light-on-surface': '#0B1C30',
+        'light-surface-variant': '#E0E1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#747686',
+        'light-outline-variant': '#C4C5D7',
+        'light-inverse-surface': '#213145',
+        'light-inverse-on-surface': '#EAF1FF',
+        'light-inverse-primary': '#B7C4FF',
+        'light-lamp-glow': '#735C00',
+        'light-on-lamp-glow': '#FFFFFF',
+        'light-lamp-glow-container': '#FFE083',
+        'light-on-lamp-glow-container': '#231B00',
+        'light-success': '#006E2D',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#C5FFC8',
+        'light-on-success-container': '#002109',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002682',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#FFCA45',
+        'dark-on-secondary': '#3F2E00',
+        'dark-secondary-container': '#E4AE00',
+        'dark-on-secondary-container': '#251A00',
+        'dark-tertiary': '#93CCFF',
+        'dark-on-tertiary': '#003351',
+        'dark-tertiary-container': '#006194',
+        'dark-on-tertiary-container': '#FFFFFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000B',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#031427',
+        'dark-on-background': '#D3E4FE',
+        'dark-surface': '#031427',
+        'dark-surface-dim': '#031427',
+        'dark-surface-bright': '#2A3A4F',
+        'dark-surface-container-lowest': '#000F21',
+        'dark-surface-container-low': '#0B1C30',
+        'dark-surface-container': '#102034',
+        'dark-surface-container-high': '#1B2B3F',
+        'dark-surface-container-highest': '#26364A',
+        'dark-on-surface': '#D3E4FE',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C4C5D7',
+        'dark-outline': '#8E90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#D3E4FE',
+        'dark-inverse-on-surface': '#213145',
+        'dark-inverse-primary': '#2151DA',
+        'dark-lamp-glow': '#EEC200',
+        'dark-on-lamp-glow': '#3C2F00',
+        'dark-lamp-glow-container': '#574500',
+        'dark-on-lamp-glow-container': '#FFE083',
+        'dark-success': '#62DF7D',
+        'dark-on-success': '#003914',
+        'dark-success-container': '#005320',
+        'dark-on-success-container': '#7FFC97',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alatsi"', 'sans-serif'],
+        'headline': ['"Alatsi"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'switch-toggle': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'switch-toggle': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'switch-toggle': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alatsi&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared LumenSafe App Header (identical shell parity) -->
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg py-3 flex flex-wrap items-center justify-between gap-4 sticky top-0 z-30">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-md bg-light-primary flex items-center justify-center shadow-sm">
+          <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <path d="M14 25V9M14 9C14 6.5 16 5 18.5 5H21" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"></path>
+            <rect x="18" y="6.5" width="6" height="3" rx="1.5" fill="#FACC15"></rect>
+            <path d="M18 11L15.5 17H26.5L24 11H18Z" fill="#FACC15" fill-opacity="0.45"></path>
+            <rect x="11" y="24" width="6" height="2.5" rx="1" fill="#FFFFFF"></rect>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-headline-sm text-light-primary" data-design-text-token="headline-sm">LumenSafe</span>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Report. Track. Illuminate.</span>
+        </div>
+      </div>
+
+      <!-- Primary Navigation -->
+      <nav aria-label="Main navigation" class="flex items-center gap-2">
+        <a href="../live-map/LiveMapReporting.html" class="inline-flex items-center gap-2 px-4 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">map</span>
+          <span class="font-body text-label-lg" data-design-text-token="label-lg">Live Fault Map</span>
+        </a>
+        <a href="../admin-dashboard/AdminMonitoringConsole.html" aria-current="page" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-light-primary text-light-on-primary shadow-sm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">monitoring</span>
+          <span class="font-body text-label-lg" data-design-text-token="label-lg">Admin Console</span>
+        </a>
+        <a href="../login/LumenSafeLogin.html" class="inline-flex items-center gap-2 px-4 py-2 rounded border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+          <span class="font-body text-label-lg" data-design-text-token="label-lg">Switch Role</span>
+        </a>
+      </nav>
+    </header>
+
+    <!-- Main Admin Monitoring Content -->
+    <main class="flex-1 max-w-[1440px] w-full mx-auto p-gutter-lg flex flex-col gap-6">
+
+      <!-- Page Header & Actions -->
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-col gap-1">
+          <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Streetlight Monitoring Console</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            Toggle pole power switches, dispatch repair crews, and monitor citywide illumination health.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <button type="button" onclick="resetDemoData()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">refresh</span>
+            <span class="font-body text-label-lg" data-design-text-token="label-lg">Reset Demo Data</span>
+          </button>
+          <a href="../live-map/LiveMapReporting.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors shadow-sm">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_location_alt</span>
+            <span class="font-body text-label-lg" data-design-text-token="label-lg">Add Fault on Map</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Glanceable KPI Cards -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch" aria-label="Streetlight network metrics">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-3">
+          <div class="flex items-center justify-between">
+            <span class="font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Total Monitored Poles</span>
+            <span class="w-9 h-9 rounded-full bg-light-surface-container text-light-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">tungsten</span>
+            </span>
+          </div>
+          <span id="kpi-total" class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">8</span>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-3">
+          <div class="flex items-center justify-between">
+            <span class="font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Illuminated / Operational</span>
+            <span class="w-9 h-9 rounded-full bg-light-lamp-glow-container text-light-on-lamp-glow-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">lightbulb</span>
+            </span>
+          </div>
+          <span id="kpi-operational" class="font-headline text-headline-lg text-light-success tabular-nums" data-design-text-token="headline-lg">4</span>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-3">
+          <div class="flex items-center justify-between">
+            <span class="font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Active Fault Alerts</span>
+            <span class="w-9 h-9 rounded-full bg-light-error-container text-light-on-error-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">report_problem</span>
+            </span>
+          </div>
+          <span id="kpi-faulty" class="font-headline text-headline-lg text-light-error tabular-nums" data-design-text-token="headline-lg">2</span>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-3">
+          <div class="flex items-center justify-between">
+            <span class="font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Crews In Progress</span>
+            <span class="w-9 h-9 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">engineering</span>
+            </span>
+          </div>
+          <span id="kpi-progress" class="font-headline text-headline-lg text-light-primary tabular-nums" data-design-text-token="headline-lg">2</span>
+        </article>
+      </section>
+
+      <!-- Filter Bar & Table -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg shadow-sm flex flex-col overflow-hidden">
+        <div class="p-gutter-md border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-4 bg-light-surface-container-low">
+          <!-- Search -->
+          <div class="relative flex-1 min-w-[240px] max-w-sm flex items-center">
+            <span class="material-symbols-outlined absolute left-3 text-light-on-surface-variant text-title-lg pointer-events-none" aria-hidden="true">search</span>
+            <input id="admin-search" type="search" oninput="renderAdminTable()" placeholder="Filter by Pole ID, street, or crew..." class="w-full pl-10 pr-4 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary outline-none font-body text-body-md">
+          </div>
+
+          <!-- Status Filter Pills -->
+          <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter poles by status">
+            <button type="button" onclick="setStatusFilter(&#39;All&#39;)" id="filter-All" class="px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary font-body text-label-md">All</button>
+            <button type="button" onclick="setStatusFilter(&#39;Faulty&#39;)" id="filter-Faulty" class="px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-label-md">Faulty</button>
+            <button type="button" onclick="setStatusFilter(&#39;In Progress&#39;)" id="filter-In Progress" class="px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-label-md">In Progress</button>
+            <button type="button" onclick="setStatusFilter(&#39;Operational&#39;)" id="filter-Operational" class="px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-label-md">Operational</button>
+          </div>
+        </div>
+
+        <!-- Data Table -->
+        <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+              <tr>
+                <th scope="col" class="px-4 py-3 text-light-on-surface-variant"><span class="font-body text-label-md" data-design-text-token="label-md">Pole ID</span></th>
+                <th scope="col" class="px-4 py-3 text-light-on-surface-variant"><span class="font-body text-label-md" data-design-text-token="label-md">Location</span></th>
+                <th scope="col" class="px-4 py-3 text-light-on-surface-variant"><span class="font-body text-label-md" data-design-text-token="label-md">Fault Type</span></th>
+                <th scope="col" class="px-4 py-3 text-light-on-surface-variant"><span class="font-body text-label-md" data-design-text-token="label-md">Photograph</span></th>
+                <th scope="col" class="px-4 py-3 text-light-on-surface-variant"><span class="font-body text-label-md" data-design-text-token="label-md">Status</span></th>
+                <th scope="col" class="px-4 py-3 text-light-on-surface-variant"><span class="font-body text-label-md" data-design-text-token="label-md">Assigned Crew</span></th>
+                <th scope="col" class="px-4 py-3 text-light-on-surface-variant text-right"><span class="font-body text-label-md" data-design-text-token="label-md">Lamp Switch</span></th>
+              </tr>
+            </thead>
+            <tbody id="admin-table-body" class="divide-y divide-light-outline-variant"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    var STORAGE_KEY = 'lumensafe_reports_v1';
+    var DEFAULT_POLES = [
+      { id: 'LP-402', location: 'Elm Ave & 12th St', gps: '37.7752, -122.4189', x: 24, y: 32, fault: 'Outage', severity: 'High', status: 'Faulty', notes: 'Crosswalk lamp completely out after dusk.', crew: 'Unassigned', updated: '18m ago' },
+      { id: 'LP-109', location: 'Oak Blvd & 4th Ave', gps: '37.7761, -122.4152', x: 55, y: 32, fault: 'Flickering', severity: 'Medium', status: 'In Progress', notes: 'Ballast flickering every 10 seconds.', crew: 'Crew Alpha', updated: '42m ago' },
+      { id: 'LP-218', location: 'Civic Plaza Dr & 12th St', gps: '37.7731, -122.4185', x: 24, y: 68, fault: 'None', severity: 'Low', status: 'Operational', notes: 'Nominal LED output 140W.', crew: 'Verified', updated: '2h ago' },
+      { id: 'LP-305', location: 'Civic Central Park North', gps: '37.7774, -122.4121', x: 70, y: 24, fault: 'None', severity: 'Low', status: 'Operational', notes: 'Solar backup charged 96%.', crew: 'Verified', updated: '3h ago' },
+      { id: 'LP-512', location: '4th Ave & Civic Plaza', gps: '37.7733, -122.4148', x: 55, y: 68, fault: 'Damaged Pole', severity: 'High', status: 'Faulty', notes: 'Base plate dented by delivery truck.', crew: 'Unassigned', updated: '1h ago' },
+      { id: 'LP-604', location: 'Oak Blvd & 8th St', gps: '37.7758, -122.4105', x: 78, y: 32, fault: 'None', severity: 'Low', status: 'Operational', notes: 'Smart dimmer active.', crew: 'Verified', updated: '4h ago' },
+      { id: 'LP-711', location: 'Elm Ave & West Gate', gps: '37.7750, -122.4215', x: 12, y: 32, fault: 'Daytime Burn', severity: 'Low', status: 'In Progress', notes: 'Photocell sensor stuck on.', crew: 'Crew Bravo', updated: '2h ago' },
+      { id: 'LP-820', location: '4th Ave Canal Bridge', gps: '37.7720, -122.4149', x: 55, y: 82, fault: 'None', severity: 'Low', status: 'Operational', notes: 'Dual-head bridge fixture OK.', crew: 'Verified', updated: '5h ago' }
+    ];
+
+    var poles = [];
+    var statusFilter = 'All';
+
+    function loadPoles() {
+      try {
+        var raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          poles = JSON.parse(raw);
+          if (Array.isArray(poles) && poles.length > 0) return;
+        }
+      } catch (e) {}
+      poles = JSON.parse(JSON.stringify(DEFAULT_POLES));
+      savePoles();
+    }
+
+    function savePoles() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(poles));
+      } catch (e) {}
+    }
+
+    function setStatusFilter(status) {
+      statusFilter = status;
+      ['All', 'Faulty', 'In Progress', 'Operational'].forEach(function(key) {
+        var el = document.getElementById('filter-' + key);
+        if (!el) return;
+        if (key === status) {
+          el.className = 'px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary font-body text-label-md';
+        } else {
+          el.className = 'px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-label-md';
+        }
+      });
+      renderAdminTable();
+    }
+
+    function togglePoleSwitch(poleId) {
+      var pole = poles.find(function(p) { return p.id === poleId; });
+      if (!pole) return;
+      if (pole.status === 'Operational') {
+        pole.status = 'Faulty';
+        pole.fault = 'Outage';
+        pole.crew = 'Unassigned';
+      } else {
+        pole.status = 'Operational';
+        pole.fault = 'None';
+        pole.crew = 'Verified';
+      }
+      pole.updated = 'Just now';
+      savePoles();
+      renderKPIs();
+      renderAdminTable();
+    }
+
+    function assignCrew(poleId, crewName) {
+      var pole = poles.find(function(p) { return p.id === poleId; });
+      if (!pole) return;
+      pole.crew = crewName;
+      if (crewName !== 'Unassigned' && pole.status === 'Faulty') {
+        pole.status = 'In Progress';
+      }
+      pole.updated = 'Just now';
+      savePoles();
+      renderKPIs();
+      renderAdminTable();
+    }
+
+    function resetDemoData() {
+      poles = JSON.parse(JSON.stringify(DEFAULT_POLES));
+      savePoles();
+      renderKPIs();
+      renderAdminTable();
+    }
+
+    function renderKPIs() {
+      document.getElementById('kpi-total').textContent = String(poles.length);
+      document.getElementById('kpi-operational').textContent = String(poles.filter(function(p) { return p.status === 'Operational'; }).length);
+      document.getElementById('kpi-faulty').textContent = String(poles.filter(function(p) { return p.status === 'Faulty'; }).length);
+      document.getElementById('kpi-progress').textContent = String(poles.filter(function(p) { return p.status === 'In Progress'; }).length);
+    }
+
+    function renderAdminTable() {
+      var tbody = document.getElementById('admin-table-body');
+      var query = (document.getElementById('admin-search').value || '').toLowerCase();
+      tbody.innerHTML = '';
+
+      poles.forEach(function(pole) {
+        if (statusFilter !== 'All' && pole.status !== statusFilter) return;
+        if (query &&
+            pole.id.toLowerCase().indexOf(query) === -1 &&
+            pole.location.toLowerCase().indexOf(query) === -1 &&
+            pole.crew.toLowerCase().indexOf(query) === -1) {
+          return;
+        }
+
+        var badgeClass = pole.status === 'Operational'
+          ? 'bg-light-success-container text-light-on-success-container'
+          : (pole.status === 'Faulty'
+            ? 'bg-light-error-container text-light-on-error-container'
+            : 'bg-light-lamp-glow-container text-light-on-lamp-glow-container');
+
+        var isOn = pole.status === 'Operational';
+        var switchTrack = isOn ? 'bg-light-primary' : 'bg-light-surface-variant';
+        var switchThumb = isOn ? 'translate-x-6 bg-lamp-bright' : 'translate-x-1 bg-light-surface-container-lowest';
+
+        var tr = document.createElement('tr');
+        tr.className = 'hover:bg-light-surface-container-low transition-colors';
+        tr.innerHTML =
+          '<td class="px-4 py-3.5"><span class="font-mono text-mono-md text-light-primary tabular-nums">' + pole.id + '</span></td>' +
+          '<td class="px-4 py-3.5">' +
+            '<div class="flex flex-col">' +
+              '<span class="font-body text-body-md text-light-on-surface">' + pole.location + '</span>' +
+              '<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">' + pole.gps + '</span>' +
+            '</div>' +
+          '</td>' +
+          '<td class="px-4 py-3.5"><span class="font-body text-body-md text-light-on-surface">' + pole.fault + '</span></td>' +
+          '<td class="px-4 py-3.5">' + (pole.photo ? '<a href="' + pole.photo + '" target="_blank" rel="noopener" title="Open fault photograph"><img src="' + pole.photo + '" alt="Fault photograph for ' + pole.id + '" style="width:76px;height:56px;object-fit:cover;border-radius:6px;border:1px solid #ccc"></a>' : '<span class="text-xs text-light-on-surface-variant">No photo</span>') + '</td>' +
+          '<td class="px-4 py-3.5"><span class="inline-flex items-center px-2.5 py-1 rounded-full font-body text-label-sm ' + badgeClass + '">' + pole.status + '</span></td>' +
+          '<td class="px-4 py-3.5">' +
+            '<select onchange="assignCrew(\'' + pole.id + '\', this.value)" aria-label="Assign crew for ' + pole.id + '" class="px-2.5 py-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md text-light-on-surface outline-none">' +
+              '<option value="Unassigned"' + (pole.crew === 'Unassigned' ? ' selected' : '') + '>Unassigned</option>' +
+              '<option value="Crew Alpha"' + (pole.crew === 'Crew Alpha' ? ' selected' : '') + '>Crew Alpha</option>' +
+              '<option value="Crew Bravo"' + (pole.crew === 'Crew Bravo' ? ' selected' : '') + '>Crew Bravo</option>' +
+              '<option value="Verified"' + (pole.crew === 'Verified' ? ' selected' : '') + '>Verified</option>' +
+            '</select>' +
+          '</td>' +
+          '<td class="px-4 py-3.5 text-right">' +
+            '<button type="button" role="switch" aria-checked="' + isOn + '" aria-label="Toggle lamp switch for ' + pole.id + '" onclick="togglePoleSwitch(\'' + pole.id + '\')" class="relative inline-flex items-center h-7 w-12 rounded-full transition-colors duration-switch-toggle ' + switchTrack + '">' +
+              '<span class="inline-block w-5 h-5 rounded-full shadow-sm transition-transform duration-switch-toggle ' + switchThumb + '"></span>' +
+            '</button>' +
+          '</td>';
+
+        tbody.appendChild(tr);
+      });
+    }
+
+    loadPoles();
+    renderKPIs();
+    renderAdminTable();
+  </script>
+
+
+</body></html>
