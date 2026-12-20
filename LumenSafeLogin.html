@@ -340,7 +340,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <input type="checkbox" checked class="rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
               <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Keep me signed in</span>
             </label>
-            <a href="../live-map/LiveMapReporting.html" class="font-body text-label-lg text-light-primary hover:underline" data-design-text-token="label-lg">Guest Map Access</a>
+            <a href="LiveMapReporting.html" class="font-body text-label-lg text-light-primary hover:underline" data-design-text-token="label-lg">Guest Map Access</a>
           </div>
 
           <button id="submit-login-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary active:scale-[0.98] transition-colors duration-switch-toggle ease-switch-toggle shadow-sm">
@@ -356,8 +356,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Jump straight to any screen for demo</span>
           </div>
           <div class="flex items-center gap-2">
-            <a href="../live-map/LiveMapReporting.html" class="px-3 py-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-primary hover:bg-light-surface-container font-body text-label-sm" data-design-text-token="label-sm">Live Map</a>
-            <a href="../admin-dashboard/AdminMonitoringConsole.html" class="px-3 py-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-primary hover:bg-light-surface-container font-body text-label-sm" data-design-text-token="label-sm">Admin</a>
+            <a href="LiveMapReporting.html" class="px-3 py-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-primary hover:bg-light-surface-container font-body text-label-sm" data-design-text-token="label-sm">Live Map</a>
+            <a href="AdminMonitoringConsole.html" class="px-3 py-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-primary hover:bg-light-surface-container font-body text-label-sm" data-design-text-token="label-sm">Admin</a>
           </div>
         </div>
       </div>
@@ -477,8 +477,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       var submitBtn = document.getElementById('submit-login-btn');
       var targetHref = currentRole === 'admin'
-        ? '../admin-dashboard/AdminMonitoringConsole.html'
-        : '../live-map/LiveMapReporting.html';
+        ? 'AdminMonitoringConsole.html'
+        : 'LiveMapReporting.html';
       var targetLabel = currentRole === 'admin'
         ? 'Continue to Admin Console'
         : 'Continue to Live Fault Map';
